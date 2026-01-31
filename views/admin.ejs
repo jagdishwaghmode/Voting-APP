@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Voting App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">🗳️ Voting App</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/admin">Admin</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Create Elections</h1>
+            <p style="color: #666; margin-bottom: 1.5rem;">Add a new election with candidates</p>
+
+            <form action="/admin" method="post">
+                <div class="form-group">
+                    <input type="text" name="electionTitle" placeholder="Election Title" required>
+                </div>
+
+                <h3 style="margin-top: 1.5rem; margin-bottom: 1rem;">Candidates</h3>
+                <div class="candidate-container" id="candidateContainer">
+                    <div class="candidate-input-group">
+                        <input type="text" name="candidateName[]" placeholder="Candidate Name" required>
+                        <input type="text" name="party[]" placeholder="Party" required>
+                    </div>
+                </div>
+
+                <button type="button" id="addCandidate">+ Add Candidate</button>
+                <br><br>
+                <button type="submit">Create Election</button>
+            </form>
+        </div>
+
+        <div class="container">
+            <h1>All Election Results</h1>
+            <% if (elections.length === 0) { %>
+                <p style="color: #666; text-align: center; padding: 2rem;">No elections created yet.</p>
+            <% } else { %>
+                <div class="results-container">
+                    <% elections.forEach(e => { %>
+                        <div class="election-item">
+                            <h2><%= e.electionTitle %></h2>
+                            <div style="margin-top: 1rem;">
+                                <% e.candidates.forEach(c => { %>
+                                    <div class="result-item">
+                                        <div>
+                                            <strong><%= c.candidateName %></strong>
+                                            <span style="color: #666;"> - <%= c.party %></span>
+                                        </div>
+                                        <div style="font-weight: bold; color: #667eea; font-size: 1.2rem;">
+                                            <%= c.votes %> <%= c.votes === 1 ? 'vote' : 'votes' %>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Voting App. All rights reserved.</p>
+            <p>Secure and Transparent Voting System</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById("addCandidate");
+        const container = document.getElementById("candidateContainer");
+
+        btn.addEventListener("click", () => {
+            container.insertAdjacentHTML("beforeend", `
+                <div class="candidate-input-group">
+                    <input type="text" name="candidateName[]" placeholder="Candidate Name" required>
+                    <input type="text" name="party[]" placeholder="Party" required>
+                </div>
+            `);
+        });
+    </script>
+</body>
+</html>

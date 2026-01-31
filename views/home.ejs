@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Voting App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">🗳️ Voting App</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <% if (isLoggedIn) { %>
+                    <li><a href="/user">Vote</a></li>
+                    <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup">Sign Up</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Welcome to Voting App</h1>
+            <h2>Select Election Title</h2>
+
+            <% if (hasVoted) { %>
+                <div class="alert alert-warning">
+                    <strong>⚠️ You have already voted!</strong>
+                    <p>You cannot vote again. Thank you for participating in the election.</p>
+                </div>
+            <% } %>
+
+            <form action="/user" method="get" id="electionForm">
+                <div class="form-group">
+                    <select name="electionId" required id="electionSelect" <%= hasVoted ? 'disabled' : '' %>>
+                        <option value="">-- Select an Election --</option>
+                        <% election.forEach(election => { %>
+                            <option value="<%= election._id %>">
+                                <%= election.electionTitle %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <button type="submit" id="submitBtn" <%= hasVoted ? 'disabled' : '' %>>Continue to Vote</button>
+            </form>
+
+            <% if (!isLoggedIn) { %>
+                <p style="margin-top: 1rem; text-align: center;">
+                    <a href="/login">Login</a> to vote in elections
+                </p>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Voting App. All rights reserved.</p>
+            <p>Secure and Transparent Voting System</p>
+        </div>
+    </footer>
+
+    <script>
+        if (hasVoted) {
+            document.getElementById('electionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('You have already voted! You cannot vote again.');
+                return false;
+            });
+        }
+    </script>
+</body>
+</html>
